@@ -1,0 +1,31 @@
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "gh-actions-serial-1704906462368": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v19",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.default"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.echidna"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.echidna-redistributable"
+        }
+      ]
+    }
+  }
+}
