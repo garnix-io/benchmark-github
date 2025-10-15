@@ -1,34 +1,37 @@
-# Verify the Nix build is working
-# Failures will usually occur due to an out of date Rust version
-# That can be updated to the latest version in nixpkgs-unstable with `nix flake update`
-name: Nix
-on:
-  push:
-    branches: [ main ]
-    paths-ignore:
-      - 'ui/**'
-  pull_request:
-    branches: [ main ]
-    paths-ignore:
-      - 'ui/**'
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v5
-      - uses: cachix/install-nix-action@v31
-
-      - name: Run nix flake check
-        run: nix flake check --print-build-logs
-
-  build-test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v5
-      - uses: cachix/install-nix-action@v31
-
-      - name: Run nix build
-        run: nix build --print-build-logs
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "gh-actions-magic-nix-cache-serial-1760536152760": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "uses": "DeterminateSystems/magic-nix-cache-action@main",
+          "with": {
+            "diagnostic-endpoint": ""
+          }
+        },
+        {
+          "run": "nix build .#devShells.x86_64-linux.default"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.atuin"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.default"
+        }
+      ]
+    }
+  }
+}
