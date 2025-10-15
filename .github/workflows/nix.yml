@@ -1,0 +1,17 @@
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "nixbuild-net-1760570671576": {
+      "uses": "nixbuild/nixbuild-action/.github/workflows/ci-workflow.yml@v23",
+      "secrets": {
+        "nixbuild_token": "${{ secrets.NIXBUILD_NET_TOKEN }}"
+      },
+      "with": {
+        "filter_builds": "(.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"basic-postgres-local\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"basic-postgres-minio\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"basic-sqlite-local\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"basic-sqlite-minio\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"stable-basic-postgres-local\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"stable-basic-postgres-minio\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"stable-basic-sqlite-local\") or (.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"stable-basic-sqlite-minio\") or (.top_attr == \"devShells\" and .system == \"x86_64-linux\" and .attr == \"default\") or (.top_attr == \"devShells\" and .system == \"x86_64-linux\" and .attr == \"demo\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-ci-installer\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-client\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-client-static\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-server\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-server-image\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-server-image-aarch64\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-server-static\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"attic-static\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"book\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"default\")"
+      }
+    }
+  }
+}
