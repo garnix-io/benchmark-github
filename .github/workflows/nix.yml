@@ -1,0 +1,116 @@
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "gh-actions-magic-nix-cache-parallel-1760631024098-checks-x86_64-linux-helix": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "uses": "DeterminateSystems/magic-nix-cache-action@main",
+          "with": {
+            "diagnostic-endpoint": ""
+          }
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.helix"
+        }
+      ]
+    },
+    "gh-actions-magic-nix-cache-parallel-1760631024098-devShells-x86_64-linux-default": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "uses": "DeterminateSystems/magic-nix-cache-action@main",
+          "with": {
+            "diagnostic-endpoint": ""
+          }
+        },
+        {
+          "run": "nix build .#devShells.x86_64-linux.default"
+        }
+      ]
+    },
+    "gh-actions-magic-nix-cache-parallel-1760631024098-packages-x86_64-linux-default": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "uses": "DeterminateSystems/magic-nix-cache-action@main",
+          "with": {
+            "diagnostic-endpoint": ""
+          }
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.default"
+        }
+      ]
+    },
+    "gh-actions-magic-nix-cache-parallel-1760631024098-packages-x86_64-linux-helix": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "uses": "DeterminateSystems/magic-nix-cache-action@main",
+          "with": {
+            "diagnostic-endpoint": ""
+          }
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.helix"
+        }
+      ]
+    }
+  }
+}
