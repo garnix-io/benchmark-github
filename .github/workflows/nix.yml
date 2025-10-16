@@ -1,0 +1,89 @@
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "gh-actions-serial-1760574515923": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.basic-postgres-local"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.basic-postgres-minio"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.basic-sqlite-local"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.basic-sqlite-minio"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.stable-basic-postgres-local"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.stable-basic-postgres-minio"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.stable-basic-sqlite-local"
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.stable-basic-sqlite-minio"
+        },
+        {
+          "run": "nix build .#devShells.x86_64-linux.default"
+        },
+        {
+          "run": "nix build .#devShells.x86_64-linux.demo"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-ci-installer"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-client"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-client-static"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-server"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-server-image"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-server-image-aarch64"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-server-static"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.attic-static"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.book"
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.default"
+        }
+      ]
+    }
+  }
+}
