@@ -1,0 +1,17 @@
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "nixbuild-net-1760631024101": {
+      "uses": "nixbuild/nixbuild-action/.github/workflows/ci-workflow.yml@v23",
+      "secrets": {
+        "nixbuild_token": "${{ secrets.NIXBUILD_NET_TOKEN }}"
+      },
+      "with": {
+        "filter_builds": "(.top_attr == \"checks\" and .system == \"x86_64-linux\" and .attr == \"helix\") or (.top_attr == \"devShells\" and .system == \"x86_64-linux\" and .attr == \"default\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"default\") or (.top_attr == \"packages\" and .system == \"x86_64-linux\" and .attr == \"helix\")"
+      }
+    }
+  }
+}
