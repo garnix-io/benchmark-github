@@ -1,0 +1,92 @@
+{
+  "name": "Nix on github",
+  "on": {
+    "push": {}
+  },
+  "jobs": {
+    "gh-actions-parallel-1760631024100-checks-x86_64-linux-helix": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "run": "nix build .#checks.x86_64-linux.helix"
+        }
+      ]
+    },
+    "gh-actions-parallel-1760631024100-devShells-x86_64-linux-default": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "run": "nix build .#devShells.x86_64-linux.default"
+        }
+      ]
+    },
+    "gh-actions-parallel-1760631024100-packages-x86_64-linux-default": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.default"
+        }
+      ]
+    },
+    "gh-actions-parallel-1760631024100-packages-x86_64-linux-helix": {
+      "runs-on": "ubuntu-latest",
+      "permissions": {
+        "contents": "read",
+        "id-token": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v3"
+        },
+        {
+          "uses": "nixbuild/nix-quick-install-action@v34",
+          "with": {
+            "nix_conf": "experimental-features = nix-command flakes"
+          }
+        },
+        {
+          "run": "nix build .#packages.x86_64-linux.helix"
+        }
+      ]
+    }
+  }
+}
